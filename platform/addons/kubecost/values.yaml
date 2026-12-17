@@ -1,5 +1,14 @@
+# Cost per namespace and team, reading the platform Prometheus instead of running its own.
 kubecostToken: ""
 global:
+  clusterId: idp-dev
+  federatedStorage:
+    existingSecret: kubecost-federated-store   # S3 config, synced by External Secrets
   prometheus:
     enabled: false
     fqdn: http://kube-prometheus-stack-prometheus.monitoring.svc:9090
+prometheus:
+  server:
+    global:
+      external_labels:
+        cluster_id: idp-dev   # must match global.clusterId

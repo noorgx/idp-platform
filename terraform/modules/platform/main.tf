@@ -119,3 +119,16 @@ resource "aws_ecr_repository" "svc" {
 output "gha_deploy_role_arn" { value = aws_iam_role.gha_deploy.arn }
 output "external_secrets_role_arn" { value = aws_iam_role.eso.arn }
 output "ecr_repository_urls" { value = { for k, r in aws_ecr_repository.svc : k => r.repository_url } }
+
+# ---------- Kubecost federated store ----------
+resource "aws_s3_bucket" "kubecost" {
+  bucket_prefix = "${var.name}-kubecost-"
+}
+resource "aws_s3_bucket_public_access_block" "kubecost" {
+  bucket                  = aws_s3_bucket.kubecost.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+output "kubecost_bucket" { value = aws_s3_bucket.kubecost.id }
