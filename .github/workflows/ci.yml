@@ -1,0 +1,25 @@
+name: ci
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kustomize build every service
+        run: |
+          for d in services/*/k8s; do kubectl kustomize "$d" > /dev/null && echo "ok $d"; done
+      - name: Node syntax check
+        run: |
+          for f in $(find services -name '*.js'); do node --check "$f" && echo "ok $f"; done
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: 1.14.0 }
+      - name: Validate modules
+        run: |
+          for m in network cluster platform; do
+            (cd terraform/modules/$m && terraform init -backend=false && terraform fmt -check && terraform validate)
+          done

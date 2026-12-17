@@ -1,0 +1,28 @@
+name: deploy-services
+on:
+  push:
+    branches: [main]
+    paths: ["services/**"]
+permissions: { id-token: write, contents: read }
+env:
+  AWS_REGION: eu-west-1
+  ECR_REGISTRY: ${{ vars.ECR_REGISTRY }}
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { service: [svc-web, svc-api, svc-worker] }
+    steps:
+      - uses: actions/checkout@v4
+      - name: AWS auth via OIDC (no stored keys)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+      - uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push
+        run: |
+          TAG=${{ github.sha }}
+          docker build -t $ECR_REGISTRY/idp-dev/${{ matrix.service }}:$TAG services/${{ matrix.service }}
+          docker push $ECR_REGISTRY/idp-dev/${{ matrix.service }}:$TAG
+      # ArgoCD watches the manifests; a kustomize image bump committed here is what triggers the sync.
