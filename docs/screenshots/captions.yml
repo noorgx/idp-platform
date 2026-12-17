@@ -1,0 +1,6 @@
+01-argocd-applications.png: "ArgoCD: namespaces + 3 services Synced and Healthy, all sourced from this repo's main branch"
+02-argocd-svc-api-tree.png: "svc-api resource tree: Service, Deployment, 2 ReplicaSets (rev 1 and 2), 3 Pods after a git-only scale-up"
+03-argocd-history-rollback.png: "Deploy history: each sync is a commit, initiated by the automated sync policy; any entry can be rolled back"
+04-svc-web.png: "svc-web, the golden-path web app, served from the kind cluster"
+05-grafana-services.png: "Platform services dashboard (shipped as code): targets, replicas, API req/s under load, worker jobs/s, CPU and memory per pod"
+06-prometheus-targets.png: "7 of 7 service pods scraped from their prometheus.io annotations, no per-service config"

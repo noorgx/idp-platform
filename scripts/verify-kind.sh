@@ -55,3 +55,10 @@ for s in svc-web svc-api svc-worker; do
   echo "$s: sync=$sync health=$health"
 done
 $KUBECTL --context "$CTX" -n apps get pods -o wide
+
+echo "== monitoring through ArgoCD (kind overlay: no AWS secret store) =="
+$KUBECTL --context "$CTX" apply -f platform/argocd/kind/kube-prometheus-stack.yaml -f platform/argocd/apps/dashboards.yaml
+$KUBECTL --context "$CTX" -n argocd wait application/kube-prometheus-stack --for=jsonpath='{.status.health.status}'=Healthy --timeout=600s
+echo "annotated pods scraped:"
+$KUBECTL --context "$CTX" get --raw \
+  '/api/v1/namespaces/monitoring/services/kube-prometheus-stack-prometheus:9090/proxy/api/v1/query?query=count(up%7Bjob%3D%22annotated-pods%22%7D%3D%3D1)'; echo
