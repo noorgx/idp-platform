@@ -1,0 +1,31 @@
+# Two projects: platform controllers, and the application services. Services cannot touch platform
+# namespaces, so a team deploying a service cannot change cluster-wide controllers.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform
+  namespace: argocd
+spec:
+  description: Platform controllers and addons
+  sourceRepos: ["*"]
+  destinations:
+    - { server: "https://kubernetes.default.svc", namespace: "*" }
+  clusterResourceWhitelist:
+    - { group: "*", kind: "*" }
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: services
+  namespace: argocd
+spec:
+  description: Application services shipped through the golden path
+  sourceRepos: ["https://github.com/noorgx/idp-platform"]
+  destinations:
+    - { server: "https://kubernetes.default.svc", namespace: "apps" }
+  namespaceResourceWhitelist:
+    - { group: "apps", kind: "Deployment" }
+    - { group: "", kind: "Service" }
+    - { group: "", kind: "ConfigMap" }
+    - { group: "autoscaling", kind: "HorizontalPodAutoscaler" }
+    - { group: "networking.k8s.io", kind: "Ingress" }

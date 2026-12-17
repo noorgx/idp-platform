@@ -1,0 +1,19 @@
+# App-of-apps. This single Application owns platform/argocd/apps, so every platform addon and every service
+# is one commit away from the cluster. Push to main, ArgoCD syncs.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+spec:
+  project: platform
+  source:
+    repoURL: https://github.com/noorgx/idp-platform
+    targetRevision: main
+    path: platform/argocd/apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: ["CreateNamespace=true"]

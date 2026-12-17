@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: svc-worker
+  namespace: argocd
+spec:
+  project: services
+  source:
+    repoURL: https://github.com/noorgx/idp-platform
+    targetRevision: main
+    path: services/svc-worker/k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: apps
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: ["CreateNamespace=true"]
