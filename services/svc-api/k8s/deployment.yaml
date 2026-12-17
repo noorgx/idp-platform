@@ -4,7 +4,7 @@ metadata:
   name: svc-api
   labels: { app: svc-api }
 spec:
-  replicas: 2
+  replicas: 3
   selector: { matchLabels: { app: svc-api } }
   template:
     metadata:
