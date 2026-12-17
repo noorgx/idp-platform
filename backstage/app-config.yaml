@@ -1,0 +1,28 @@
+# Backstage config for the platform portal. The catalog imports the golden-path template and the platform
+# catalog, so developers see the template in "Create" and every service in the catalog. A real deployment
+# sets the GitHub token through External Secrets, not in this file.
+app:
+  title: Internal Developer Platform
+  baseUrl: http://localhost:3000
+organization:
+  name: noorgx
+backend:
+  baseUrl: http://localhost:7007
+  database:
+    client: better-sqlite3
+    connection: ":memory:"
+integrations:
+  github:
+    - host: github.com
+      token: ${GITHUB_TOKEN}
+catalog:
+  import:
+    entityFilename: catalog-info.yaml
+  rules:
+    - allow: [Component, System, Group, Template, Location, API]
+  locations:
+    - type: url
+      target: https://github.com/noorgx/idp-platform/blob/main/backstage/catalog-info.yaml
+    - type: url
+      target: https://github.com/noorgx/idp-platform/blob/main/templates/golden-path/template.yaml
+scaffolder: {}

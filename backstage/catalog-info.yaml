@@ -1,0 +1,24 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: internal-developer-platform
+  description: Golden paths, GitOps delivery and observability for every service
+spec:
+  owner: platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata: { name: platform-team }
+spec:
+  type: team
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: sample-services
+spec:
+  targets:
+    - ../services/svc-web/catalog-info.yaml
+    - ../services/svc-api/catalog-info.yaml
+    - ../services/svc-worker/catalog-info.yaml
