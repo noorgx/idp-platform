@@ -1,0 +1,9 @@
+.tools/
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+.terragrunt-cache/
+node_modules/
+backend.tf
+provider.tf
