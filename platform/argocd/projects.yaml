@@ -29,3 +29,8 @@ spec:
     - { group: "", kind: "ConfigMap" }
     - { group: "autoscaling", kind: "HorizontalPodAutoscaler" }
     - { group: "networking.k8s.io", kind: "Ingress" }
+    # Controller-owned children, so teams see their pods and logs in ArgoCD.
+    - { group: "apps", kind: "ReplicaSet" }
+    - { group: "", kind: "Pod" }
+    - { group: "", kind: "Endpoints" }
+    - { group: "discovery.k8s.io", kind: "EndpointSlice" }
