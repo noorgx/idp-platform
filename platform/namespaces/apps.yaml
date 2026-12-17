@@ -1,0 +1,9 @@
+# Tenant namespace for application services. The platform project owns namespaces, so a service team
+# cannot create cluster-wide objects; its Applications deploy into namespaces made here.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: apps
+  labels:
+    platform.idp/tenant: "true"
+    pod-security.kubernetes.io/enforce: restricted

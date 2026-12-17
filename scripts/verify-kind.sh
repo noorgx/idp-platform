@@ -39,6 +39,7 @@ unset TOKEN
 
 echo "== app-of-apps for the services (addons need AWS, skipped on kind) =="
 $KUBECTL --context "$CTX" apply -f platform/argocd/projects.yaml
+$KUBECTL --context "$CTX" apply -f platform/argocd/apps/namespaces.yaml
 for s in svc-web svc-api svc-worker; do
   $KUBECTL --context "$CTX" apply -f "platform/argocd/apps/$s.yaml"
 done
