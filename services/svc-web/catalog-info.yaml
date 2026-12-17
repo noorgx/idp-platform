@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: svc-web
+  annotations:
+    github.com/project-slug: noorgx/idp-platform
+    argocd/app-name: svc-web
+spec:
+  type: website
+  lifecycle: production
+  owner: platform-team
+  system: internal-developer-platform
