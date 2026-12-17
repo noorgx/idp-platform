@@ -45,12 +45,14 @@ Delivery loop measured on a local kind cluster standing in for EKS:
 ## Screenshots
 
 <!-- gallery:screenshots:start -->
-6 screenshots from local runs (showcase, not client data).
+9 screenshots from local runs (showcase, not client data).
 
 <table>
 <tr><td width="50%" valign="top"><a href="docs/screenshots/01-argocd-applications.png"><img src="docs/screenshots/01-argocd-applications.png" alt="ArgoCD: namespaces + 3 services Synced and Healthy, all sourced from this repo's main branch"></a><br><sub>ArgoCD: namespaces + 3 services Synced and Healthy, all sourced from this repo's main branch</sub></td><td width="50%" valign="top"><a href="docs/screenshots/02-argocd-svc-api-tree.png"><img src="docs/screenshots/02-argocd-svc-api-tree.png" alt="svc-api resource tree: Service, Deployment, 2 ReplicaSets (rev 1 and 2), 3 Pods after a git-only scale-up"></a><br><sub>svc-api resource tree: Service, Deployment, 2 ReplicaSets (rev 1 and 2), 3 Pods after a git-only scale-up</sub></td></tr>
 <tr><td width="50%" valign="top"><a href="docs/screenshots/03-argocd-history-rollback.png"><img src="docs/screenshots/03-argocd-history-rollback.png" alt="Deploy history: each sync is a commit, initiated by the automated sync policy; any entry can be rolled back"></a><br><sub>Deploy history: each sync is a commit, initiated by the automated sync policy; any entry can be rolled back</sub></td><td width="50%" valign="top"><a href="docs/screenshots/04-svc-web.png"><img src="docs/screenshots/04-svc-web.png" alt="svc-web, the golden-path web app, served from the kind cluster"></a><br><sub>svc-web, the golden-path web app, served from the kind cluster</sub></td></tr>
 <tr><td width="50%" valign="top"><a href="docs/screenshots/05-grafana-services.png"><img src="docs/screenshots/05-grafana-services.png" alt="Platform services dashboard (shipped as code): targets, replicas, API req/s under load, worker jobs/s, CPU and memory per pod"></a><br><sub>Platform services dashboard (shipped as code): targets, replicas, API req/s under load, worker jobs/s, CPU and memory per pod</sub></td><td width="50%" valign="top"><a href="docs/screenshots/06-prometheus-targets.png"><img src="docs/screenshots/06-prometheus-targets.png" alt="7 of 7 service pods scraped from their prometheus.io annotations, no per-service config"></a><br><sub>7 of 7 service pods scraped from their prometheus.io annotations, no per-service config</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/07-backstage-catalog.png"><img src="docs/screenshots/07-backstage-catalog.png" alt="Backstage catalog: the 3 services, their system, owner team and lifecycle, loaded from this repo"></a><br><sub>Backstage catalog: the 3 services, their system, owner team and lifecycle, loaded from this repo</sub></td><td width="50%" valign="top"><a href="docs/screenshots/08-backstage-create.png"><img src="docs/screenshots/08-backstage-create.png" alt="Create page: the golden-path template, owned by platform-team"></a><br><sub>Create page: the golden-path template, owned by platform-team</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/09-backstage-golden-path-form.png"><img src="docs/screenshots/09-backstage-golden-path-form.png" alt="Golden-path form: name, type and owner in; publishing writes the repo, CI workflow and catalog entry"></a><br><sub>Golden-path form: name, type and owner in; publishing writes the repo, CI workflow and catalog entry</sub></td></tr>
 </table>
 <!-- gallery:screenshots:end -->
 
@@ -72,6 +74,12 @@ Local proof (Docker, kind, kubectl, gh signed in):
 
 ```bash
 bash scripts/verify-kind.sh   # kind, images, ArgoCD, services Synced + Healthy, monitoring, scrape count
+```
+
+Portal (Node 22+, Yarn 1 via `corepack enable`):
+
+```bash
+cd portal && yarn install && yarn start   # http://localhost:3000, guest sign-in
 ```
 
 Cloud (AWS account):
@@ -103,6 +111,6 @@ kubectl apply -f platform/argocd/projects.yaml -f platform/argocd/root.yaml
 ## Limits
 
 - Verified on kind, not EKS: Karpenter, IRSA, External Secrets with AWS, Loki, Tempo and Kubecost are validated (Terraform validate, `helm template`) but not run.
-- The Backstage template and catalog are written and parse; the portal itself is not run here.
+- Backstage runs locally (`portal/`, guest sign-in): catalog and template load from this repo. Publishing a new repo needs a GitHub token, so the template was checked by rendering its skeleton (6 files, YAML parses, kustomize builds) instead of a real publish.
 - Commit-to-deploy time used a manual refresh in place of a GitHub webhook.
 - CI is committed but not run (GitHub Actions billing).

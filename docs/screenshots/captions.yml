@@ -4,3 +4,6 @@
 04-svc-web.png: "svc-web, the golden-path web app, served from the kind cluster"
 05-grafana-services.png: "Platform services dashboard (shipped as code): targets, replicas, API req/s under load, worker jobs/s, CPU and memory per pod"
 06-prometheus-targets.png: "7 of 7 service pods scraped from their prometheus.io annotations, no per-service config"
+07-backstage-catalog.png: "Backstage catalog: the 3 services, their system, owner team and lifecycle, loaded from this repo"
+08-backstage-create.png: "Create page: the golden-path template, owned by platform-team"
+09-backstage-golden-path-form.png: "Golden-path form: name, type and owner in; publishing writes the repo, CI workflow and catalog entry"
