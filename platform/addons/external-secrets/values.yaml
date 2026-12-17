@@ -1,0 +1,5 @@
+installCRDs: true
+serviceAccount:
+  name: external-secrets
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::ACCOUNT_ID:role/idp-dev-external-secrets   # terragrunt output external_secrets_role_arn

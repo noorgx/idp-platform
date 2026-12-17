@@ -1,0 +1,35 @@
+# Prometheus + Grafana for every service on the platform. Pods annotated prometheus.io/scrape=true are
+# scraped with no per-service config, so a golden-path service is monitored the moment it runs.
+grafana:
+  admin:
+    existingSecret: grafana-admin   # synced from AWS Secrets Manager by External Secrets
+    userKey: admin-user
+    passwordKey: admin-password
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      searchNamespace: ALL
+prometheus:
+  prometheusSpec:
+    retention: 7d
+    scrapeInterval: 30s
+    additionalScrapeConfigs:
+      - job_name: annotated-pods
+        kubernetes_sd_configs: [{ role: pod }]
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+            action: keep
+            regex: "true"
+          - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]
+            action: replace
+            target_label: __metrics_path__
+            regex: (.+)
+          - source_labels: [__address__, __meta_kubernetes_pod_annotation_prometheus_io_port]
+            action: replace
+            regex: ([^:]+)(?::\d+)?;(\d+)
+            replacement: $1:$2
+            target_label: __address__
+          - { source_labels: [__meta_kubernetes_namespace], target_label: namespace }
+          - { source_labels: [__meta_kubernetes_pod_label_app], target_label: app }
+          - { source_labels: [__meta_kubernetes_pod_name], target_label: pod }

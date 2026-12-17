@@ -1,0 +1,7 @@
+# Local kind overlay: no AWS secret store, so Grafana generates its own admin and allows read-only
+# anonymous viewing for screenshots. Alertmanager is off to save memory. Never used on EKS.
+grafana:
+  admin: { existingSecret: "" }
+  grafana.ini:
+    auth.anonymous: { enabled: true, org_role: Viewer }
+alertmanager: { enabled: false }

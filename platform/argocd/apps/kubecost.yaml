@@ -3,13 +3,24 @@ kind: Application
 metadata:
   name: kubecost
   namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
 spec:
   project: platform
-  source:
-    repoURL: https://kubecost.github.io/cost-analyzer/
-    chart: cost-analyzer
-    targetRevision: 2.5.3
-  destination: { server: https://kubernetes.default.svc, namespace: kubecost }
+  sources:
+    - repoURL: https://kubecost.github.io/cost-analyzer/
+      chart: cost-analyzer
+      targetRevision: 2.9.7
+      helm:
+        releaseName: kubecost
+        valueFiles:
+          - $values/platform/addons/kubecost/values.yaml
+    - repoURL: https://github.com/noorgx/idp-platform
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kubecost
   syncPolicy:
     automated: { prune: true, selfHeal: true }
     syncOptions: ["CreateNamespace=true"]
