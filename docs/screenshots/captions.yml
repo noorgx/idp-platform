@@ -7,3 +7,6 @@
 07-backstage-catalog.png: "Backstage catalog: the 3 services, their system, owner team and lifecycle, loaded from this repo"
 08-backstage-create.png: "Create page: the golden-path template, owned by platform-team"
 09-backstage-golden-path-form.png: "Golden-path form: name, type and owner in; publishing writes the repo, CI workflow and catalog entry"
+10-backstage-review.png: "Review step before publishing: type, name, owner team and target repo"
+11-backstage-task-done.png: "Real run: skeleton fetched, private GitHub repo created (7 s), service registered in the catalog (1 s)"
+12-backstage-new-service.png: "The new svc-billing in the catalog: owner, system and lifecycle from the generated catalog-info.yaml"
